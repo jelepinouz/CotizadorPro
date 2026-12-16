@@ -196,7 +196,13 @@ body {
   font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; color:#fff;
   transition:background var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),filter var(--dur-fast) var(--ease-out);
 }
-.btn svg { width:20px; height:20px; flex-shrink:0; }
+.btn svg {
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  flex-shrink: 0 !important;
+}
 .btn:disabled { opacity:.35; cursor:not-allowed; }
 .btn-primary { background:var(--button-bg); }
 .btn-secondary { background:var(--color-success); color:#05210F; }
