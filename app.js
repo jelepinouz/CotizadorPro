@@ -153,7 +153,10 @@ const state = {
     activeCategory: 'all',
     ivaEnabled: true,
     clientName: '',
-    clientPhone: ''
+    clientPhone: '',
+    // Demo mode personalization
+    demoBusinessName: '',
+    demoWhatsApp: ''
 };
 
 // ========================================
@@ -174,7 +177,12 @@ const els = {
     btnWhatsApp: document.getElementById('btnWhatsApp'),
     btnClearQuote: document.getElementById('btnClearQuote'),
     clientName: document.getElementById('clientName'),
-    clientPhone: document.getElementById('clientPhone')
+    clientPhone: document.getElementById('clientPhone'),
+    // Demo bar elements
+    demoBusinessName: document.getElementById('demoBusinessName'),
+    demoWhatsApp: document.getElementById('demoWhatsApp'),
+    mainTitle: document.getElementById('mainTitle'),
+    mockupBusinessName: document.getElementById('mockupBusinessName')
 };
 
 const flashTimers = new Map();
@@ -531,11 +539,46 @@ function setupFilters() {
     els.clientPhone.addEventListener('input', (e) => {
         state.clientPhone = e.target.value.trim();
     });
+    
+    // Demo bar event listeners
+    if (els.demoBusinessName) {
+        els.demoBusinessName.addEventListener('input', (e) => {
+            state.demoBusinessName = e.target.value.trim();
+            updateDemoUI();
+        });
+    }
+    if (els.demoWhatsApp) {
+        els.demoWhatsApp.addEventListener('input', (e) => {
+            state.demoWhatsApp = e.target.value.trim();
+            updateDemoUI();
+        });
+    }
+}
+
+function updateDemoUI() {
+    // Update main title in header
+    if (els.mainTitle) {
+        els.mainTitle.textContent = state.demoBusinessName || 'CotizadorPro';
+    }
+    // Update mockup in hero
+    if (els.mockupBusinessName) {
+        els.mockupBusinessName.textContent = state.demoBusinessName || 'CotizadorPro';
+    }
+    // PDF and WhatsApp will use demoWhatsApp when generating
 }
 
 // ========================================
 // ACCIONES: PDF Y WHATSAPP
 // ========================================
+function getBusinessName() {
+    return state.demoBusinessName || 'CotizadorPro';
+}
+
+function getWhatsAppNumber() {
+    // Prioridad: demoWhatsApp > clientPhone > none
+    return state.demoWhatsApp || state.clientPhone || '';
+}
+
 function generateQuoteText() {
     const { subtotal, iva, total } = calculateTotals();
     const items = state.quoteOrder
@@ -548,7 +591,9 @@ function generateQuoteText() {
         hour: '2-digit', minute: '2-digit'
     });
 
-    let text = 'COTIZACION - COTIZADORPRO\n';
+    const businessName = getBusinessName();
+
+    let text = `COTIZACION - ${businessName.toUpperCase()}\n`;
     text += '================================\n\n';
 
     if (state.clientName) text += `Cliente: ${state.clientName}\n`;
@@ -574,7 +619,7 @@ function generateQuoteText() {
     text += `TOTAL: ${fmt(total)}\n\n`;
     text += '================================\n';
     text += 'Gracias por su preferencia\n';
-    text += 'CotizadorPro - Ecuador (USD)';
+    text += `${businessName} - Ecuador (USD)`;
 
     return text;
 }
@@ -634,15 +679,15 @@ function downloadPDF() {
         });
     });
 
-    // Nombre del archivo (seguro, fecha local)
-    const safeClient = (state.clientName || '')
+    // Nombre del archivo (seguro, fecha local) - usar nombre del negocio demo si existe
+    const businessName = getBusinessName();
+    const safeBusiness = businessName
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-zA-Z0-9_-]+/g, '_')
         .replace(/^_+|_+$/g, '')
         .slice(0, 40);
-    const clientPart = safeClient ? `_${safeClient}` : '';
     const fecha = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD local
-    doc.save(`Cotizacion_${fecha}${clientPart}.pdf`);
+    doc.save(`Cotizacion_${fecha}_${safeBusiness}.pdf`);
 }
 
 function sendWhatsApp() {
@@ -654,8 +699,9 @@ function sendWhatsApp() {
     const text = generateQuoteText();
     const encoded = encodeURIComponent(text);
 
-    // Usa el telefono del cliente si es valido (Ecuador), si no abre WhatsApp sin numero fijo
-    const digits = (state.clientPhone || '').replace(/\D/g, '').replace(/^0/, '');
+    // Prioridad: demoWhatsApp > clientPhone > none
+    const phone = getWhatsAppNumber();
+    const digits = phone.replace(/\D/g, '').replace(/^0/, '');
     let url;
     if (digits.length === 9) {
         url = `https://wa.me/593${digits}?text=${encoded}`;
