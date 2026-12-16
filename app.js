@@ -211,16 +211,23 @@ function toggleActionButtons() {
 // RENDER: CATÁLOGO
 // ========================================
 function renderCatalog() {
-    const { filteredProductos, searchTerm, activeCategory } = state;
-    
-    if (filteredProductos.length === 0) {
+    const { filteredProductos } = state;
+
+    if (!filteredProductos || filteredProductos.length === 0) {
         els.catalogGrid.innerHTML = '';
-        els.noResults.classList.remove('hidden');
+        if (els.noResults) {
+            els.noResults.classList.remove('hidden');
+            els.noResults.style.display = '';
+            els.noResults.setAttribute('aria-hidden', 'false');
+        }
         return;
     }
-    
-    els.noResults.classList.add('hidden');
-    
+
+    if (els.noResults) {
+        els.noResults.classList.add('hidden');
+        els.noResults.style.display = 'none';
+        els.noResults.setAttribute('aria-hidden', 'true');
+    }
     els.catalogGrid.innerHTML = filteredProductos.map(prod => {
         const inQuote = state.cotizacion[prod.id] > 0;
         const qty = state.cotizacion[prod.id] || 0;
