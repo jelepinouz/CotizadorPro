@@ -228,48 +228,51 @@ function renderCatalog() {
         els.noResults.style.display = 'none';
         els.noResults.setAttribute('aria-hidden', 'true');
     }
+
     els.catalogGrid.innerHTML = filteredProductos.map(prod => {
         const inQuote = state.cotizacion[prod.id] > 0;
         const qty = state.cotizacion[prod.id] || 0;
-        
         return `
-            <article class="product-card" data-id="${prod.id}">
+            <article class="product-card ${inQuote ? 'in-quote' : ''}" data-id="${prod.id}" data-category="${prod.categoria}" role="listitem">
                 <div class="product-header">
-                    <div class="product-info">
-                        <span class="product-code">${prod.codigo}</span>
-                        <h3 class="product-name">${escapeHtml(prod.nombre)}</h3>
-                        <span class="product-category">${CATEGORIAS[prod.categoria] || prod.categoria}</span>
-                    </div>
-                    <span class="product-price">${fmt(prod.precio)}</span>
+                    <span class="product-code">${prod.codigo}</span>
+                    <span class="product-category">${CATEGORIAS[prod.categoria] || prod.categoria}</span>
                 </div>
+                <h3 class="product-name">${escapeHtml(prod.nombre)}</h3>
                 <p class="product-desc">${escapeHtml(prod.descripcion)}</p>
-                <div class="product-actions">
-                    <button class="qty-btn minus" data-id="${prod.id}" ${qty <= 0 ? 'disabled' : ''} aria-label="Disminuir cantidad">−</button>
-                    <span class="qty-display" id="qty-${prod.id}">${qty}</span>
-                    <button class="qty-btn plus" data-id="${prod.id}" aria-label="Aumentar cantidad">+</button>
-                    <button class="add-btn ${inQuote ? 'added' : ''}" data-id="${prod.id}" ${qty > 0 ? 'disabled' : ''} aria-label="${inQuote ? 'Ya en cotización' : 'Agregar a cotización'}">
-                        ${inQuote ? '✓ Agregado' : '+ Agregar'}
-                    </button>
+                <div class="product-footer">
+                    <span class="product-price">${fmt(prod.precio)}</span>
+                    <div class="qty-controls" data-product-id="${prod.id}">
+                        <button class="qty-btn minus" data-action="minus" data-id="${prod.id}" aria-label="Disminuir cantidad ${escapeHtml(prod.nombre)}" ${qty <= 0 ? 'disabled' : ''}>-</button>
+                        <span class="qty-display" id="qty-${prod.id}">${qty}</span>
+                        <button class="qty-btn plus" data-action="plus" data-id="${prod.id}" aria-label="Aumentar cantidad ${escapeHtml(prod.nombre)}">+</button>
+                    </div>
                 </div>
+                <button class="add-btn ${inQuote ? 'added' : ''}" data-action="add" data-id="${prod.id}" aria-label="${inQuote ? 'Ya en cotizacion' : 'Agregar a cotizacion'}">${inQuote ? '✓ Agregado' : '+ Agregar'}</button>
             </article>
         `;
     }).join('');
-    
-    // Event listeners para botones de cantidad y agregar
+
+    // Compatibilidad: reengancha listeners en render dinámico
     attachCatalogEvents();
 }
 
 function attachCatalogEvents() {
-    // Botones + / -
-    document.querySelectorAll('.qty-btn.plus').forEach(btn => {
-        btn.addEventListener('click', () => changeQty(Number(btn.dataset.id), 1));
-    });
-    document.querySelectorAll('.qty-btn.minus').forEach(btn => {
-        btn.addEventListener('click', () => changeQty(Number(btn.dataset.id), -1));
-    });
-    // Botón agregar
-    document.querySelectorAll('.add-btn:not(.added)').forEach(btn => {
-        btn.addEventListener('click', () => addToQuote(Number(btn.dataset.id)));
+    // Delegación principal (funciona también para tarjetas estáticas iniciales)
+}
+
+function setupCatalogDelegation() {
+    if (!els.catalogGrid || els.catalogGrid.dataset.bound === '1') return;
+    els.catalogGrid.dataset.bound = '1';
+    els.catalogGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action][data-id]');
+        if (!btn || !els.catalogGrid.contains(btn)) return;
+        const id = Number(btn.dataset.id);
+        const action = btn.dataset.action;
+        if (!id || !action) return;
+        if (action === 'plus') changeQty(id, 1);
+        else if (action === 'minus') changeQty(id, -1);
+        else if (action === 'add') addToQuote(id);
     });
 }
 
@@ -628,6 +631,7 @@ function init() {
     state.filteredProductos = [...PRODUCTOS];
     setupFilters();
     setupActions();
+    setupCatalogDelegation();
     applyFilters(); // Render inicial (sobrescribe fallback estatico)
     updateTotalsUI();
     toggleActionButtons();

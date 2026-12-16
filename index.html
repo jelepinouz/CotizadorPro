@@ -30,240 +30,242 @@
         </div>
     </header>
 
-    <main class="main container">
-        <!-- Search and Filters -->
-        <section class="controls-section">
-            <div class="search-wrapper">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <input type="text" id="searchInput" class="search-input" aria-label="Buscar producto" placeholder="Buscar producto por nombre, código o descripción..." autocomplete="off">
-            </div>
-            <div class="filters-wrapper">
-                <label for="categoryFilter" class="filter-label">Categoría:</label>
-                <select id="categoryFilter" class="filter-select">
-                    <option value="all">Todas las categorías</option>
-                </select>
-                <label class="iva-toggle">
-                    <input type="checkbox" id="ivaToggle" checked>
-                    <span class="toggle-slider"></span>
-                    <span class="toggle-text">Incluir IVA 15%</span>
-                </label>
-            </div>
-        </section>
-
-        <!-- Catalog -->
-        <section class="catalog-section">
-            <h2 class="section-title">Catálogo de Productos</h2>
-            <div id="catalogGrid" class="catalog-grid" role="list" aria-label="Catalogo de productos">
-                <article class="product-card" data-id="1" data-category="repuestos-moto" role="listitem">
-                    <div class="product-header">
-                        <span class="product-code">MOT-001</span>
-                        <span class="product-category">Repuestos Moto</span>
-                    </div>
-                    <h3 class="product-name">Kit Frenos Delanteros (Disco + Pastillas)</h3>
-                    <p class="product-desc">Kit completo de freno delantero para moto 150-200cc. Incluye disco ventilado y pastillas semimetalicas.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$42.50</span>
-                        <div class="qty-controls" data-product-id="1">
-                            <button class="qty-btn minus" data-action="minus" data-id="1" aria-label="Reducir cantidad Kit Frenos Delanteros (Disco + Pastillas)" disabled>-</button>
-                            <span class="qty-display" id="qty-1">0</span>
-                            <button class="qty-btn plus" data-action="plus" data-id="1" aria-label="Aumentar cantidad Kit Frenos Delanteros (Disco + Pastillas)">+</button>
+        <main class="main container">
+        <div class="layout-left">
+            <!-- Search and Filters -->
+            <section class="controls-section">
+                <div class="search-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" class="search-input" aria-label="Buscar producto" placeholder="Buscar producto por nombre, código o descripción..." autocomplete="off">
+                </div>
+                <div class="filters-wrapper">
+                    <label for="categoryFilter" class="filter-label">Categoría:</label>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="all">Todas las categorías</option>
+                    </select>
+                    <label class="iva-toggle">
+                        <input type="checkbox" id="ivaToggle" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-text">Incluir IVA 15%</span>
+                    </label>
+                </div>
+            </section>
+    
+            <!-- Catalog -->
+            <section class="catalog-section">
+                <h2 class="section-title">Catálogo de Productos</h2>
+                <div id="catalogGrid" class="catalog-grid" role="list" aria-label="Catalogo de productos">
+                    <article class="product-card" data-id="1" data-category="repuestos-moto" role="listitem">
+                        <div class="product-header">
+                            <span class="product-code">MOT-001</span>
+                            <span class="product-category">Repuestos Moto</span>
                         </div>
-                    </div>
-                    <button class="add-btn" data-id="1" aria-label="Agregar a cotizacion">+ Agregar</button>
-                </article>
-                <article class="product-card" data-id="2" data-category="repuestos-moto" role="listitem">
-                    <div class="product-header">
-                        <span class="product-code">MOT-002</span>
-                        <span class="product-category">Repuestos Moto</span>
-                    </div>
-                    <h3 class="product-name">Cadena 428H x 120 eslabones</h3>
-                    <p class="product-desc">Cadena reforzada 428H para motos de trabajo. Compatible con CG, AX, YBR, GN.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$18.90</span>
-                        <div class="qty-controls" data-product-id="2">
-                            <button class="qty-btn minus" data-action="minus" data-id="2" aria-label="Reducir cantidad Cadena 428H x 120 eslabones" disabled>-</button>
-                            <span class="qty-display" id="qty-2">0</span>
-                            <button class="qty-btn plus" data-action="plus" data-id="2" aria-label="Aumentar cantidad Cadena 428H x 120 eslabones">+</button>
+                        <h3 class="product-name">Kit Frenos Delanteros (Disco + Pastillas)</h3>
+                        <p class="product-desc">Kit completo de freno delantero para moto 150-200cc. Incluye disco ventilado y pastillas semimetalicas.</p>
+                        <div class="product-footer">
+                            <span class="product-price">$42.50</span>
+                            <div class="qty-controls" data-product-id="1">
+                                <button class="qty-btn minus" data-action="minus" data-id="1" aria-label="Reducir cantidad Kit Frenos Delanteros (Disco + Pastillas)" disabled>-</button>
+                                <span class="qty-display" id="qty-1">0</span>
+                                <button class="qty-btn plus" data-action="plus" data-id="1" aria-label="Aumentar cantidad Kit Frenos Delanteros (Disco + Pastillas)">+</button>
+                            </div>
                         </div>
-                    </div>
-                    <button class="add-btn" data-id="2" aria-label="Agregar a cotizacion">+ Agregar</button>
-                </article>
-                <article class="product-card" data-id="3" data-category="repuestos-moto" role="listitem">
-                    <div class="product-header">
-                        <span class="product-code">MOT-003</span>
-                        <span class="product-category">Repuestos Moto</span>
-                    </div>
-                    <h3 class="product-name">Bujia NGK CR7HSA</h3>
-                    <p class="product-desc">Bujia estandar NGK para motores 125-150cc. Rosca 10mm, alcance 12.7mm.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$3.20</span>
-                        <div class="qty-controls" data-product-id="3">
-                            <button class="qty-btn minus" data-action="minus" data-id="3" aria-label="Reducir cantidad Bujia NGK CR7HSA" disabled>-</button>
-                            <span class="qty-display" id="qty-3">0</span>
-                            <button class="qty-btn plus" data-action="plus" data-id="3" aria-label="Aumentar cantidad Bujia NGK CR7HSA">+</button>
+                        <button class="add-btn" data-action="add" data-id="1" aria-label="Agregar a cotizacion">+ Agregar</button>
+                    </article>
+                    <article class="product-card" data-id="2" data-category="repuestos-moto" role="listitem">
+                        <div class="product-header">
+                            <span class="product-code">MOT-002</span>
+                            <span class="product-category">Repuestos Moto</span>
                         </div>
-                    </div>
-                    <button class="add-btn" data-id="3" aria-label="Agregar a cotizacion">+ Agregar</button>
-                </article>
-                <article class="product-card" data-id="4" data-category="repuestos-moto" role="listitem">
-                    <div class="product-header">
-                        <span class="product-code">MOT-004</span>
-                        <span class="product-category">Repuestos Moto</span>
-                    </div>
-                    <h3 class="product-name">Filtro Aire Espuma Universal</h3>
-                    <p class="product-desc">Filtro de aire de espuma lavable, adaptable a multiples modelos. Diametro 35mm.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$5.80</span>
-                        <div class="qty-controls" data-product-id="4">
-                            <button class="qty-btn minus" data-action="minus" data-id="4" aria-label="Reducir cantidad Filtro Aire Espuma Universal" disabled>-</button>
-                            <span class="qty-display" id="qty-4">0</span>
-                            <button class="qty-btn plus" data-action="plus" data-id="4" aria-label="Aumentar cantidad Filtro Aire Espuma Universal">+</button>
+                        <h3 class="product-name">Cadena 428H x 120 eslabones</h3>
+                        <p class="product-desc">Cadena reforzada 428H para motos de trabajo. Compatible con CG, AX, YBR, GN.</p>
+                        <div class="product-footer">
+                            <span class="product-price">$18.90</span>
+                            <div class="qty-controls" data-product-id="2">
+                                <button class="qty-btn minus" data-action="minus" data-id="2" aria-label="Reducir cantidad Cadena 428H x 120 eslabones" disabled>-</button>
+                                <span class="qty-display" id="qty-2">0</span>
+                                <button class="qty-btn plus" data-action="plus" data-id="2" aria-label="Aumentar cantidad Cadena 428H x 120 eslabones">+</button>
+                            </div>
                         </div>
-                    </div>
-                    <button class="add-btn" data-id="4" aria-label="Agregar a cotizacion">+ Agregar</button>
-                </article>
-                <article class="product-card" data-id="5" data-category="repuestos-auto" role="listitem">
-                    <div class="product-header">
-                        <span class="product-code">AUT-001</span>
-                        <span class="product-category">Repuestos Auto</span>
-                    </div>
-                    <h3 class="product-name">Pastillas Freno Delanteras Ceramicas</h3>
-                    <p class="product-desc">Juego de 4 pastillas ceramicas para sedanes compactos. Bajo ruido y polvo.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$35.00</span>
-                        <div class="qty-controls" data-product-id="5">
-                            <button class="qty-btn minus" data-action="minus" data-id="5" aria-label="Reducir cantidad Pastillas Freno Delanteras Ceramicas" disabled>-</button>
-                            <span class="qty-display" id="qty-5">0</span>
-                            <button class="qty-btn plus" data-action="plus" data-id="5" aria-label="Aumentar cantidad Pastillas Freno Delanteras Ceramicas">+</button>
+                        <button class="add-btn" data-action="add" data-id="2" aria-label="Agregar a cotizacion">+ Agregar</button>
+                    </article>
+                    <article class="product-card" data-id="3" data-category="repuestos-moto" role="listitem">
+                        <div class="product-header">
+                            <span class="product-code">MOT-003</span>
+                            <span class="product-category">Repuestos Moto</span>
                         </div>
-                    </div>
-                    <button class="add-btn" data-id="5" aria-label="Agregar a cotizacion">+ Agregar</button>
-                </article>
-                <article class="product-card" data-id="6" data-category="repuestos-auto" role="listitem">
-                    <div class="product-header">
-                        <span class="product-code">AUT-002</span>
-                        <span class="product-category">Repuestos Auto</span>
-                    </div>
-                    <h3 class="product-name">Filtro Aceite Rosca 3/4-16 UNF</h3>
-                    <p class="product-desc">Filtro de aceite roscado estandar. Compatible con Chevrolet, Kia, Hyundai.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$6.50</span>
-                        <div class="qty-controls" data-product-id="6">
-                            <button class="qty-btn minus" data-action="minus" data-id="6" aria-label="Reducir cantidad Filtro Aceite Rosca 3/4-16 UNF" disabled>-</button>
-                            <span class="qty-display" id="qty-6">0</span>
-                            <button class="qty-btn plus" data-action="plus" data-id="6" aria-label="Aumentar cantidad Filtro Aceite Rosca 3/4-16 UNF">+</button>
+                        <h3 class="product-name">Bujia NGK CR7HSA</h3>
+                        <p class="product-desc">Bujia estandar NGK para motores 125-150cc. Rosca 10mm, alcance 12.7mm.</p>
+                        <div class="product-footer">
+                            <span class="product-price">$3.20</span>
+                            <div class="qty-controls" data-product-id="3">
+                                <button class="qty-btn minus" data-action="minus" data-id="3" aria-label="Reducir cantidad Bujia NGK CR7HSA" disabled>-</button>
+                                <span class="qty-display" id="qty-3">0</span>
+                                <button class="qty-btn plus" data-action="plus" data-id="3" aria-label="Aumentar cantidad Bujia NGK CR7HSA">+</button>
+                            </div>
                         </div>
-                    </div>
-                    <button class="add-btn" data-id="6" aria-label="Agregar a cotizacion">+ Agregar</button>
-                </article>
-                <article class="product-card" data-id="7" data-category="repuestos-auto" role="listitem">
-                    <div class="product-header">
-                        <span class="product-code">AUT-003</span>
-                        <span class="product-category">Repuestos Auto</span>
-                    </div>
-                    <h3 class="product-name">Bateria 12V 45Ah</h3>
-                    <p class="product-desc">Bateria libre mantenimiento 45Ah, 400 CCA. Garantia 12 meses.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$89.00</span>
-                        <div class="qty-controls" data-product-id="7">
-                            <button class="qty-btn minus" data-action="minus" data-id="7" aria-label="Reducir cantidad Bateria 12V 45Ah" disabled>-</button>
-                            <span class="qty-display" id="qty-7">0</span>
-                            <button class="qty-btn plus" data-action="plus" data-id="7" aria-label="Aumentar cantidad Bateria 12V 45Ah">+</button>
+                        <button class="add-btn" data-action="add" data-id="3" aria-label="Agregar a cotizacion">+ Agregar</button>
+                    </article>
+                    <article class="product-card" data-id="4" data-category="repuestos-moto" role="listitem">
+                        <div class="product-header">
+                            <span class="product-code">MOT-004</span>
+                            <span class="product-category">Repuestos Moto</span>
                         </div>
-                    </div>
-                    <button class="add-btn" data-id="7" aria-label="Agregar a cotizacion">+ Agregar</button>
-                </article>
-                <article class="product-card" data-id="8" data-category="repuestos-auto" role="listitem">
-                    <div class="product-header">
-                        <span class="product-code">AUT-004</span>
-                        <span class="product-category">Repuestos Auto</span>
-                    </div>
-                    <h3 class="product-name">Amortiguador Delantero Par (Gas/Aceite)</h3>
-                    <p class="product-desc">Par de amortiguadores delanteros presurizados. Para camionetas ligeras y SUV.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$125.00</span>
-                        <div class="qty-controls" data-product-id="8">
-                            <button class="qty-btn minus" data-action="minus" data-id="8" aria-label="Reducir cantidad Amortiguador Delantero Par (Gas/Aceite)" disabled>-</button>
-                            <span class="qty-display" id="qty-8">0</span>
-                            <button class="qty-btn plus" data-action="plus" data-id="8" aria-label="Aumentar cantidad Amortiguador Delantero Par (Gas/Aceite)">+</button>
+                        <h3 class="product-name">Filtro Aire Espuma Universal</h3>
+                        <p class="product-desc">Filtro de aire de espuma lavable, adaptable a multiples modelos. Diametro 35mm.</p>
+                        <div class="product-footer">
+                            <span class="product-price">$5.80</span>
+                            <div class="qty-controls" data-product-id="4">
+                                <button class="qty-btn minus" data-action="minus" data-id="4" aria-label="Reducir cantidad Filtro Aire Espuma Universal" disabled>-</button>
+                                <span class="qty-display" id="qty-4">0</span>
+                                <button class="qty-btn plus" data-action="plus" data-id="4" aria-label="Aumentar cantidad Filtro Aire Espuma Universal">+</button>
+                            </div>
                         </div>
-                    </div>
-                    <button class="add-btn" data-id="8" aria-label="Agregar a cotizacion">+ Agregar</button>
-                </article>
-                <article class="product-card" data-id="9" data-category="ferreteria" role="listitem">
-                    <div class="product-header">
-                        <span class="product-code">FER-001</span>
-                        <span class="product-category">Ferreteria</span>
-                    </div>
-                    <h3 class="product-name">Taladro Percutor 650W 13mm</h3>
-                    <p class="product-desc">Taladro electrico con percutor, velocidad variable, reversible. Incluye maletin.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$78.00</span>
-                        <div class="qty-controls" data-product-id="9">
-                            <button class="qty-btn minus" data-action="minus" data-id="9" aria-label="Reducir cantidad Taladro Percutor 650W 13mm" disabled>-</button>
-                            <span class="qty-display" id="qty-9">0</span>
-                            <button class="qty-btn plus" data-action="plus" data-id="9" aria-label="Aumentar cantidad Taladro Percutor 650W 13mm">+</button>
+                        <button class="add-btn" data-action="add" data-id="4" aria-label="Agregar a cotizacion">+ Agregar</button>
+                    </article>
+                    <article class="product-card" data-id="5" data-category="repuestos-auto" role="listitem">
+                        <div class="product-header">
+                            <span class="product-code">AUT-001</span>
+                            <span class="product-category">Repuestos Auto</span>
                         </div>
-                    </div>
-                    <button class="add-btn" data-id="9" aria-label="Agregar a cotizacion">+ Agregar</button>
-                </article>
-                <article class="product-card" data-id="10" data-category="ferreteria" role="listitem">
-                    <div class="product-header">
-                        <span class="product-code">FER-002</span>
-                        <span class="product-category">Ferreteria</span>
-                    </div>
-                    <h3 class="product-name">Juego Llaves Combinadas 8-19mm (12 pcs)</h3>
-                    <p class="product-desc">Set 12 llaves punta-corona acero cromo-vanadio. Estuche organizador incluido.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$24.50</span>
-                        <div class="qty-controls" data-product-id="10">
-                            <button class="qty-btn minus" data-action="minus" data-id="10" aria-label="Reducir cantidad Juego Llaves Combinadas 8-19mm (12 pcs)" disabled>-</button>
-                            <span class="qty-display" id="qty-10">0</span>
-                            <button class="qty-btn plus" data-action="plus" data-id="10" aria-label="Aumentar cantidad Juego Llaves Combinadas 8-19mm (12 pcs)">+</button>
+                        <h3 class="product-name">Pastillas Freno Delanteras Ceramicas</h3>
+                        <p class="product-desc">Juego de 4 pastillas ceramicas para sedanes compactos. Bajo ruido y polvo.</p>
+                        <div class="product-footer">
+                            <span class="product-price">$35.00</span>
+                            <div class="qty-controls" data-product-id="5">
+                                <button class="qty-btn minus" data-action="minus" data-id="5" aria-label="Reducir cantidad Pastillas Freno Delanteras Ceramicas" disabled>-</button>
+                                <span class="qty-display" id="qty-5">0</span>
+                                <button class="qty-btn plus" data-action="plus" data-id="5" aria-label="Aumentar cantidad Pastillas Freno Delanteras Ceramicas">+</button>
+                            </div>
                         </div>
-                    </div>
-                    <button class="add-btn" data-id="10" aria-label="Agregar a cotizacion">+ Agregar</button>
-                </article>
-                <article class="product-card" data-id="11" data-category="ferreteria" role="listitem">
-                    <div class="product-header">
-                        <span class="product-code">FER-003</span>
-                        <span class="product-category">Ferreteria</span>
-                    </div>
-                    <h3 class="product-name">Cinta Aislar Electrica 19mm x 20m</h3>
-                    <p class="product-desc">Cinta aislante PVC negra, resistente a 600V. Uso electrico general.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$1.20</span>
-                        <div class="qty-controls" data-product-id="11">
-                            <button class="qty-btn minus" data-action="minus" data-id="11" aria-label="Reducir cantidad Cinta Aislar Electrica 19mm x 20m" disabled>-</button>
-                            <span class="qty-display" id="qty-11">0</span>
-                            <button class="qty-btn plus" data-action="plus" data-id="11" aria-label="Aumentar cantidad Cinta Aislar Electrica 19mm x 20m">+</button>
+                        <button class="add-btn" data-action="add" data-id="5" aria-label="Agregar a cotizacion">+ Agregar</button>
+                    </article>
+                    <article class="product-card" data-id="6" data-category="repuestos-auto" role="listitem">
+                        <div class="product-header">
+                            <span class="product-code">AUT-002</span>
+                            <span class="product-category">Repuestos Auto</span>
                         </div>
-                    </div>
-                    <button class="add-btn" data-id="11" aria-label="Agregar a cotizacion">+ Agregar</button>
-                </article>
-                <article class="product-card" data-id="12" data-category="distribuidora" role="listitem">
-                    <div class="product-header">
-                        <span class="product-code">DIS-001</span>
-                        <span class="product-category">Distribuidora</span>
-                    </div>
-                    <h3 class="product-name">Aceite Motor 20W-50 Mineral 1L (Caja 12)</h3>
-                    <p class="product-desc">Caja x12 litros aceite mineral 20W-50. Ideal para motos y vehiculos alto kilometraje.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$84.00</span>
-                        <div class="qty-controls" data-product-id="12">
-                            <button class="qty-btn minus" data-action="minus" data-id="12" aria-label="Reducir cantidad Aceite Motor 20W-50 Mineral 1L (Caja 12)" disabled>-</button>
-                            <span class="qty-display" id="qty-12">0</span>
-                            <button class="qty-btn plus" data-action="plus" data-id="12" aria-label="Aumentar cantidad Aceite Motor 20W-50 Mineral 1L (Caja 12)">+</button>
+                        <h3 class="product-name">Filtro Aceite Rosca 3/4-16 UNF</h3>
+                        <p class="product-desc">Filtro de aceite roscado estandar. Compatible con Chevrolet, Kia, Hyundai.</p>
+                        <div class="product-footer">
+                            <span class="product-price">$6.50</span>
+                            <div class="qty-controls" data-product-id="6">
+                                <button class="qty-btn minus" data-action="minus" data-id="6" aria-label="Reducir cantidad Filtro Aceite Rosca 3/4-16 UNF" disabled>-</button>
+                                <span class="qty-display" id="qty-6">0</span>
+                                <button class="qty-btn plus" data-action="plus" data-id="6" aria-label="Aumentar cantidad Filtro Aceite Rosca 3/4-16 UNF">+</button>
+                            </div>
                         </div>
-                    </div>
-                    <button class="add-btn" data-id="12" aria-label="Agregar a cotizacion">+ Agregar</button>
-                </article>
-            </div>
-            <p id="noResults" class="no-results hidden" style="display:none" aria-hidden="true">No se encontraron productos</p>
-        </section>
+                        <button class="add-btn" data-action="add" data-id="6" aria-label="Agregar a cotizacion">+ Agregar</button>
+                    </article>
+                    <article class="product-card" data-id="7" data-category="repuestos-auto" role="listitem">
+                        <div class="product-header">
+                            <span class="product-code">AUT-003</span>
+                            <span class="product-category">Repuestos Auto</span>
+                        </div>
+                        <h3 class="product-name">Bateria 12V 45Ah</h3>
+                        <p class="product-desc">Bateria libre mantenimiento 45Ah, 400 CCA. Garantia 12 meses.</p>
+                        <div class="product-footer">
+                            <span class="product-price">$89.00</span>
+                            <div class="qty-controls" data-product-id="7">
+                                <button class="qty-btn minus" data-action="minus" data-id="7" aria-label="Reducir cantidad Bateria 12V 45Ah" disabled>-</button>
+                                <span class="qty-display" id="qty-7">0</span>
+                                <button class="qty-btn plus" data-action="plus" data-id="7" aria-label="Aumentar cantidad Bateria 12V 45Ah">+</button>
+                            </div>
+                        </div>
+                        <button class="add-btn" data-action="add" data-id="7" aria-label="Agregar a cotizacion">+ Agregar</button>
+                    </article>
+                    <article class="product-card" data-id="8" data-category="repuestos-auto" role="listitem">
+                        <div class="product-header">
+                            <span class="product-code">AUT-004</span>
+                            <span class="product-category">Repuestos Auto</span>
+                        </div>
+                        <h3 class="product-name">Amortiguador Delantero Par (Gas/Aceite)</h3>
+                        <p class="product-desc">Par de amortiguadores delanteros presurizados. Para camionetas ligeras y SUV.</p>
+                        <div class="product-footer">
+                            <span class="product-price">$125.00</span>
+                            <div class="qty-controls" data-product-id="8">
+                                <button class="qty-btn minus" data-action="minus" data-id="8" aria-label="Reducir cantidad Amortiguador Delantero Par (Gas/Aceite)" disabled>-</button>
+                                <span class="qty-display" id="qty-8">0</span>
+                                <button class="qty-btn plus" data-action="plus" data-id="8" aria-label="Aumentar cantidad Amortiguador Delantero Par (Gas/Aceite)">+</button>
+                            </div>
+                        </div>
+                        <button class="add-btn" data-action="add" data-id="8" aria-label="Agregar a cotizacion">+ Agregar</button>
+                    </article>
+                    <article class="product-card" data-id="9" data-category="ferreteria" role="listitem">
+                        <div class="product-header">
+                            <span class="product-code">FER-001</span>
+                            <span class="product-category">Ferreteria</span>
+                        </div>
+                        <h3 class="product-name">Taladro Percutor 650W 13mm</h3>
+                        <p class="product-desc">Taladro electrico con percutor, velocidad variable, reversible. Incluye maletin.</p>
+                        <div class="product-footer">
+                            <span class="product-price">$78.00</span>
+                            <div class="qty-controls" data-product-id="9">
+                                <button class="qty-btn minus" data-action="minus" data-id="9" aria-label="Reducir cantidad Taladro Percutor 650W 13mm" disabled>-</button>
+                                <span class="qty-display" id="qty-9">0</span>
+                                <button class="qty-btn plus" data-action="plus" data-id="9" aria-label="Aumentar cantidad Taladro Percutor 650W 13mm">+</button>
+                            </div>
+                        </div>
+                        <button class="add-btn" data-action="add" data-id="9" aria-label="Agregar a cotizacion">+ Agregar</button>
+                    </article>
+                    <article class="product-card" data-id="10" data-category="ferreteria" role="listitem">
+                        <div class="product-header">
+                            <span class="product-code">FER-002</span>
+                            <span class="product-category">Ferreteria</span>
+                        </div>
+                        <h3 class="product-name">Juego Llaves Combinadas 8-19mm (12 pcs)</h3>
+                        <p class="product-desc">Set 12 llaves punta-corona acero cromo-vanadio. Estuche organizador incluido.</p>
+                        <div class="product-footer">
+                            <span class="product-price">$24.50</span>
+                            <div class="qty-controls" data-product-id="10">
+                                <button class="qty-btn minus" data-action="minus" data-id="10" aria-label="Reducir cantidad Juego Llaves Combinadas 8-19mm (12 pcs)" disabled>-</button>
+                                <span class="qty-display" id="qty-10">0</span>
+                                <button class="qty-btn plus" data-action="plus" data-id="10" aria-label="Aumentar cantidad Juego Llaves Combinadas 8-19mm (12 pcs)">+</button>
+                            </div>
+                        </div>
+                        <button class="add-btn" data-action="add" data-id="10" aria-label="Agregar a cotizacion">+ Agregar</button>
+                    </article>
+                    <article class="product-card" data-id="11" data-category="ferreteria" role="listitem">
+                        <div class="product-header">
+                            <span class="product-code">FER-003</span>
+                            <span class="product-category">Ferreteria</span>
+                        </div>
+                        <h3 class="product-name">Cinta Aislar Electrica 19mm x 20m</h3>
+                        <p class="product-desc">Cinta aislante PVC negra, resistente a 600V. Uso electrico general.</p>
+                        <div class="product-footer">
+                            <span class="product-price">$1.20</span>
+                            <div class="qty-controls" data-product-id="11">
+                                <button class="qty-btn minus" data-action="minus" data-id="11" aria-label="Reducir cantidad Cinta Aislar Electrica 19mm x 20m" disabled>-</button>
+                                <span class="qty-display" id="qty-11">0</span>
+                                <button class="qty-btn plus" data-action="plus" data-id="11" aria-label="Aumentar cantidad Cinta Aislar Electrica 19mm x 20m">+</button>
+                            </div>
+                        </div>
+                        <button class="add-btn" data-action="add" data-id="11" aria-label="Agregar a cotizacion">+ Agregar</button>
+                    </article>
+                    <article class="product-card" data-id="12" data-category="distribuidora" role="listitem">
+                        <div class="product-header">
+                            <span class="product-code">DIS-001</span>
+                            <span class="product-category">Distribuidora</span>
+                        </div>
+                        <h3 class="product-name">Aceite Motor 20W-50 Mineral 1L (Caja 12)</h3>
+                        <p class="product-desc">Caja x12 litros aceite mineral 20W-50. Ideal para motos y vehiculos alto kilometraje.</p>
+                        <div class="product-footer">
+                            <span class="product-price">$84.00</span>
+                            <div class="qty-controls" data-product-id="12">
+                                <button class="qty-btn minus" data-action="minus" data-id="12" aria-label="Reducir cantidad Aceite Motor 20W-50 Mineral 1L (Caja 12)" disabled>-</button>
+                                <span class="qty-display" id="qty-12">0</span>
+                                <button class="qty-btn plus" data-action="plus" data-id="12" aria-label="Aumentar cantidad Aceite Motor 20W-50 Mineral 1L (Caja 12)">+</button>
+                            </div>
+                        </div>
+                        <button class="add-btn" data-action="add" data-id="12" aria-label="Agregar a cotizacion">+ Agregar</button>
+                    </article>
+                </div>
+                <p id="noResults" class="no-results hidden" style="display:none" aria-hidden="true">No se encontraron productos</p>
+            </section>
+        </div>
 
         <!-- Quote Summary (Sticky on desktop) -->
         <aside class="quote-summary" id="quoteSummary">
@@ -327,7 +329,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>CotizadorPro — Herramienta para Repuestos, Ferreterías y Distribuidoras en Ecuador</p>
+            <p>CotizadorPro — Cotizador premium para repuestos, ferreterías y distribuidoras en Ecuador</p>
         </div>
     </footer>
 
