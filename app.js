@@ -113,13 +113,32 @@ const PRODUCTOS = [
     }
 ];
 
-// Mapeo de categorías para UI
+// Mapeo semántico de categorías (sin emoji: iconos SVG del whitelist)
 const CATEGORIAS = {
     'all': 'Todas las categorías',
-    'repuestos-moto': '🏍️ Repuestos Moto',
-    'repuestos-auto': '🚗 Repuestos Auto',
-    'ferreteria': '🔧 Ferretería',
-    'distribuidora': '📦 Distribuidora'
+    'repuestos-moto': 'Repuestos Moto',
+    'repuestos-auto': 'Repuestos Auto',
+    'ferreteria': 'Ferretería',
+    'distribuidora': 'Distribuidora'
+};
+
+const CAT_META = {
+    'repuestos-moto': {
+        label: 'Repuestos Moto',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5 10 9h4.2l4.3 8.5M9 9h6l-2-3h-3"/></svg>'
+    },
+    'repuestos-auto': {
+        label: 'Repuestos Auto',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v2.5M20 16v2.5M3 15.5l1.8-5A2 2 0 0 1 6.7 9h10.6a2 2 0 0 1 1.9 1.5l1.8 5v2.5H3z"/><path d="M6.5 13h2M15.5 13h2"/></svg>'
+    },
+    'ferreteria': {
+        label: 'Ferretería',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.7 2.7-2.8-.7-.7-2.8z"/></svg>'
+    },
+    'distribuidora': {
+        label: 'Distribuidora',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 12 4l9 4.5v8L12 21l-9-4.5z"/><path d="m3 8.5 9 4.5 9-4.5M12 13v8"/></svg>'
+    }
 };
 
 // ========================================
@@ -129,6 +148,7 @@ const state = {
     productos: [...PRODUCTOS],
     filteredProductos: [...PRODUCTOS],
     cotizacion: {}, // { productId: quantity }
+    quoteOrder: [], // orden real de inserción (evita reorden por keys numéricas)
     searchTerm: '',
     activeCategory: 'all',
     ivaEnabled: true,
@@ -156,6 +176,11 @@ const els = {
     clientName: document.getElementById('clientName'),
     clientPhone: document.getElementById('clientPhone')
 };
+
+const flashTimers = new Map();
+const confirmTimers = new Map();
+const totalTimers = new Map();
+const lastTotals = { subtotal: null, iva: null, total: null };
 
 // ========================================
 // UTILIDADES
@@ -188,11 +213,26 @@ function calculateTotals() {
     };
 }
 
+function pulseTotal(key, el, value) {
+    if (lastTotals[key] !== null && lastTotals[key] !== value) {
+        el.classList.remove('is-updated');
+        void el.offsetWidth;
+        el.classList.add('is-updated');
+        clearTimeout(totalTimers.get(key));
+        totalTimers.set(key, setTimeout(() => el.classList.remove('is-updated'), 320));
+    }
+    lastTotals[key] = value;
+}
+
 function updateTotalsUI() {
     const { subtotal, iva, total } = calculateTotals();
-    els.subtotal.textContent = fmt(subtotal);
-    els.iva.textContent = fmt(iva);
-    els.total.textContent = fmt(total);
+    const values = { subtotal: fmt(subtotal), iva: fmt(iva), total: fmt(total) };
+    els.subtotal.textContent = values.subtotal;
+    els.iva.textContent = values.iva;
+    els.total.textContent = values.total;
+    pulseTotal('subtotal', els.subtotal, values.subtotal);
+    pulseTotal('iva', els.iva, values.iva);
+    pulseTotal('total', els.total, values.total);
     els.ivaRow.style.display = state.ivaEnabled ? 'flex' : 'none';
 }
 
@@ -235,30 +275,26 @@ function renderCatalog() {
         return `
             <article class="product-card ${inQuote ? 'in-quote' : ''}" data-id="${prod.id}" data-category="${prod.categoria}" role="listitem">
                 <div class="product-header">
-                    <span class="product-code">${prod.codigo}</span>
-                    <span class="product-category">${CATEGORIAS[prod.categoria] || prod.categoria}</span>
+                    <span class="product-code">${escapeHtml(prod.codigo)}</span>
+                    <span class="product-category cat-${prod.categoria}">
+                        <span class="cat-icon" aria-hidden="true">${CAT_META[prod.categoria]?.icon || ''}</span>
+                        ${escapeHtml(CAT_META[prod.categoria]?.label || prod.categoria)}
+                    </span>
                 </div>
                 <h3 class="product-name">${escapeHtml(prod.nombre)}</h3>
                 <p class="product-desc">${escapeHtml(prod.descripcion)}</p>
                 <div class="product-footer">
                     <span class="product-price">${fmt(prod.precio)}</span>
                     <div class="qty-controls" data-product-id="${prod.id}">
-                        <button class="qty-btn minus" data-action="minus" data-id="${prod.id}" aria-label="Disminuir cantidad ${escapeHtml(prod.nombre)}" ${qty <= 0 ? 'disabled' : ''}>-</button>
+                        <button class="qty-btn minus" data-action="minus" data-id="${prod.id}" aria-label="Disminuir cantidad de ${escapeAttr(prod.nombre)}" ${qty <= 0 ? 'disabled' : ''}>−</button>
                         <span class="qty-display" id="qty-${prod.id}">${qty}</span>
-                        <button class="qty-btn plus" data-action="plus" data-id="${prod.id}" aria-label="Aumentar cantidad ${escapeHtml(prod.nombre)}">+</button>
+                        <button class="qty-btn plus" data-action="plus" data-id="${prod.id}" aria-label="Aumentar cantidad de ${escapeAttr(prod.nombre)}">+</button>
                     </div>
                 </div>
-                <button class="add-btn ${inQuote ? 'added' : ''}" data-action="add" data-id="${prod.id}" aria-label="${inQuote ? 'Ya en cotizacion' : 'Agregar a cotizacion'}">${inQuote ? '✓ Agregado' : '+ Agregar'}</button>
+                <button class="add-btn ${inQuote ? 'added' : ''}" data-action="add" data-id="${prod.id}" aria-label="Agregar otra unidad de ${escapeAttr(prod.nombre)}">${inQuote ? '✓ Agregado' : '+ Agregar'}</button>
             </article>
         `;
     }).join('');
-
-    // Compatibilidad: reengancha listeners en render dinámico
-    attachCatalogEvents();
-}
-
-function attachCatalogEvents() {
-    // Delegación principal (funciona también para tarjetas estáticas iniciales)
 }
 
 function setupCatalogDelegation() {
@@ -272,7 +308,7 @@ function setupCatalogDelegation() {
         if (!id || !action) return;
         if (action === 'plus') changeQty(id, 1);
         else if (action === 'minus') changeQty(id, -1);
-        else if (action === 'add') addToQuote(id);
+        else if (action === 'add') addToQuote(id, btn);
     });
 }
 
@@ -285,58 +321,104 @@ function changeQty(productId, delta) {
     
     if (newQty === 0) {
         delete state.cotizacion[productId];
+        state.quoteOrder = state.quoteOrder.filter(id => id !== productId);
     } else {
         state.cotizacion[productId] = newQty;
+        if (!state.quoteOrder.includes(productId)) state.quoteOrder.push(productId);
     }
-    
-    // Actualizar UI del catálogo
+
     updateCatalogProductUI(productId);
-    // Actualizar cotización
     renderQuote();
     updateTotalsUI();
     toggleActionButtons();
+    flashQty(productId, delta);
 }
 
 function updateCatalogProductUI(productId) {
     const qty = state.cotizacion[productId] || 0;
     const qtyEl = document.getElementById(`qty-${productId}`);
     const minusBtn = document.querySelector(`.qty-btn.minus[data-id="${productId}"]`);
-    const plusBtn = document.querySelector(`.qty-btn.plus[data-id="${productId}"]`);
     const addBtn = document.querySelector(`.add-btn[data-id="${productId}"]`);
-    
+    const card = addBtn?.closest('.product-card');
+
+    card?.classList.toggle('in-quote', qty > 0);
     if (qtyEl) qtyEl.textContent = qty;
     if (minusBtn) minusBtn.disabled = qty <= 0;
-    if (plusBtn) plusBtn.disabled = false;
-    if (addBtn) {
-        if (qty > 0) {
-            addBtn.classList.add('added');
-            addBtn.disabled = true;
-            addBtn.innerHTML = '✓ Agregado';
-            addBtn.setAttribute('aria-label', 'Ya en cotización');
-        } else {
-            addBtn.classList.remove('added');
-            addBtn.disabled = false;
-            addBtn.innerHTML = '+ Agregar';
-            addBtn.setAttribute('aria-label', 'Agregar a cotización');
-        }
+    if (!addBtn) return;
+
+    addBtn.disabled = false;
+    addBtn.classList.toggle('added', qty > 0);
+    if (addBtn.dataset.confirm === '1') {
+        addBtn.classList.add('is-confirmed');
+        addBtn.innerHTML = '✓ Agregado';
+        addBtn.setAttribute('aria-label', 'Producto agregado');
+    } else {
+        addBtn.classList.remove('is-confirmed');
+        addBtn.innerHTML = '+ Agregar';
+        addBtn.setAttribute('aria-label', qty > 0 ? 'Agregar otra unidad' : 'Agregar a cotización');
     }
 }
 
-function addToQuote(productId) {
-    if (state.cotizacion[productId]) return; // Ya está
-    state.cotizacion[productId] = 1;
+function flashQty(productId, delta) {
+    const qtyEl = document.getElementById(`qty-${productId}`);
+    const card = qtyEl?.closest('.product-card');
+    if (!card) return;
+
+    let badge = card.querySelector('.qty-badge');
+    if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'qty-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        card.appendChild(badge);
+    }
+    badge.textContent = delta > 0 ? '+1' : '−1';
+    badge.classList.remove('is-visible');
+    void badge.offsetWidth;
+    badge.classList.add('is-visible');
+
+    clearTimeout(flashTimers.get(productId));
+    flashTimers.set(productId, setTimeout(() => {
+        if (badge.isConnected) badge.classList.remove('is-visible');
+    }, 900));
+}
+
+function confirmAdd(productId, btn) {
+    if (!btn) return;
+    btn.dataset.confirm = '1';
+    btn.classList.add('is-confirmed');
+    btn.innerHTML = '✓ Agregado';
+    clearTimeout(confirmTimers.get(productId));
+    confirmTimers.set(productId, setTimeout(() => {
+        if (!btn.isConnected) return;
+        delete btn.dataset.confirm;
+        updateCatalogProductUI(productId);
+        confirmTimers.delete(productId);
+    }, 1000));
+}
+
+function addToQuote(productId, btn) {
+    state.cotizacion[productId] = (state.cotizacion[productId] || 0) + 1;
+    if (!state.quoteOrder.includes(productId)) state.quoteOrder.push(productId);
     updateCatalogProductUI(productId);
     renderQuote();
     updateTotalsUI();
     toggleActionButtons();
+    flashQty(productId, 1);
+    confirmAdd(productId, btn || document.querySelector(`.add-btn[data-id="${productId}"]`));
 }
 
 // ========================================
 // RENDER: COTIZACIÓN
 // ========================================
 function renderQuote() {
-    const items = Object.entries(state.cotizacion);
-    
+    const active = document.activeElement;
+    const activeSelector = active?.dataset?.id && els.quoteItems.contains(active)
+        ? `${active.className || ''}|${active.dataset.id}|${active.dataset.action || 'remove'}`
+        : null;
+    const items = state.quoteOrder
+        .filter(id => state.cotizacion[id] > 0)
+        .map(id => [id, state.cotizacion[id]]);
+
     if (items.length === 0) {
         els.quoteItems.innerHTML = `
             <p class="empty-quote">Agrega productos usando los botones <strong>+</strong> en el catálogo</p>
@@ -355,17 +437,22 @@ function renderQuote() {
                     <span class="quote-item-price">${fmt(prod.precio)} c/u</span>
                 </div>
                 <div class="quote-item-controls">
-                    <button class="quote-qty-btn minus" data-id="${pid}" ${qty <= 1 ? 'disabled' : ''} aria-label="Disminuir">−</button>
+                    <button class="quote-qty-btn minus" data-action="minus" data-id="${pid}" ${qty <= 1 ? 'disabled' : ''} aria-label="Disminuir ${escapeAttr(prod.nombre)}">−</button>
                     <span class="quote-qty-display">${qty}</span>
-                    <button class="quote-qty-btn plus" data-id="${pid}" aria-label="Aumentar">+</button>
+                    <button class="quote-qty-btn plus" data-action="plus" data-id="${pid}" aria-label="Aumentar ${escapeAttr(prod.nombre)}">+</button>
                     <span class="quote-item-subtotal">${fmt(subtotal)}</span>
-                    <button class="quote-item-remove" data-id="${pid}" aria-label="Eliminar">Eliminar</button>
+                    <button class="quote-item-remove" data-action="remove" data-id="${pid}" aria-label="Eliminar ${escapeAttr(prod.nombre)}">Eliminar</button>
                 </div>
             </div>
         `;
     }).join('');
     
     attachQuoteEvents();
+    if (activeSelector) {
+        const [className, id, action] = activeSelector.split('|');
+        const cls = className.includes('quote-qty-btn') ? `quote-qty-btn.${action}` : 'quote-item-remove';
+        els.quoteItems.querySelector(`.${cls}[data-id="${id}"]`)?.focus({ preventScroll: true });
+    }
 }
 
 function attachQuoteEvents() {
@@ -382,6 +469,7 @@ function attachQuoteEvents() {
 
 function removeFromQuote(productId) {
     delete state.cotizacion[productId];
+    state.quoteOrder = state.quoteOrder.filter(id => id !== productId);
     updateCatalogProductUI(productId);
     renderQuote();
     updateTotalsUI();
@@ -402,7 +490,7 @@ function applyFilters() {
     // Busqueda en tiempo real (normalizada, sin acentos, multi-palabra)
     const term = norm(state.searchTerm);
     if (term) {
-        const terms = term.split(/s+/).filter(Boolean);
+        const terms = term.split(/\s+/).filter(Boolean);
         result = result.filter(p => {
             const haystack = norm(`${p.nombre} ${p.codigo} ${p.descripcion} ${p.categoria} ${CATEGORIAS[p.categoria] || ''}`);
             return terms.every(t => haystack.includes(t));
@@ -450,7 +538,9 @@ function setupFilters() {
 // ========================================
 function generateQuoteText() {
     const { subtotal, iva, total } = calculateTotals();
-    const items = Object.entries(state.cotizacion);
+    const items = state.quoteOrder
+        .filter(id => state.cotizacion[id] > 0)
+        .map(id => [id, state.cotizacion[id]]);
     const fecha = new Date().toLocaleDateString('es-EC', {
         day: '2-digit', month: '2-digit', year: 'numeric'
     });
@@ -588,20 +678,18 @@ function clearQuote() {
     if (!confirm('Limpiar toda la cotizacion?')) return;
 
     state.cotizacion = {};
+    state.quoteOrder = [];
     state.clientName = '';
     state.clientPhone = '';
     if (els.clientName) els.clientName.value = '';
     if (els.clientPhone) els.clientPhone.value = '';
 
-    // Resetear UI del catalogo
-    document.querySelectorAll('.qty-display').forEach(el => el.textContent = '0');
-    document.querySelectorAll('.qty-btn.minus').forEach(btn => btn.disabled = true);
-    document.querySelectorAll('.add-btn').forEach(btn => {
-        btn.classList.remove('added');
-        btn.disabled = false;
-        btn.innerHTML = '+ Agregar';
-        btn.setAttribute('aria-label', 'Agregar a cotizacion');
-    });
+    flashTimers.forEach(t => clearTimeout(t));
+    flashTimers.clear();
+    confirmTimers.forEach(t => clearTimeout(t));
+    confirmTimers.clear();
+    document.querySelectorAll('.qty-badge.is-visible').forEach(el => el.classList.remove('is-visible'));
+    renderCatalog();
 
     renderQuote();
     updateTotalsUI();
@@ -621,6 +709,10 @@ function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+}
+
+function escapeAttr(text) {
+    return escapeHtml(text).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 // ========================================
