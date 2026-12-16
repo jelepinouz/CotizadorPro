@@ -194,6 +194,7 @@ body {
   font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; color:#fff;
   transition:background var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),filter var(--dur-fast) var(--ease-out);
 }
+.btn svg { width:20px; height:20px; flex-shrink:0; }
 .btn:disabled { opacity:.35; cursor:not-allowed; }
 .btn-primary { background:var(--button-bg); }
 .btn-secondary { background:var(--color-success); color:#05210F; }
@@ -311,7 +312,7 @@ body {
   transition: filter var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
   flex-shrink: 0;
 }
-.demo-bar-cta svg { width: 18px; height: 18px; flex-shrink: 0; }
+.demo-bar-cta svg { width: 20px; height: 20px; flex-shrink: 0; }
 .demo-bar-cta:hover { filter: brightness(1.1); transform: translateY(-1px); }
 .demo-bar-cta:active { transform: scale(.98); }
 .demo-bar-cta:focus-visible { outline: none; box-shadow: var(--focus-ring); }
