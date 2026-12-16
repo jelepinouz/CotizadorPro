@@ -28,6 +28,7 @@
   --dur-fast:140ms; --dur-ui:180ms; --dur-slow:280ms; --header-h:72px;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
+svg { width:20px; height:20px; max-width:24px; max-height:24px; flex-shrink:0; }
 html { font-size:16px; -webkit-font-smoothing:antialiased; background:var(--color-bg); }
 body {
   font-family:'IBM Plex Sans',system-ui,sans-serif;
@@ -53,7 +54,8 @@ body {
 }
 .header-content { height:var(--header-h); display:flex; align-items:center; justify-content:space-between; gap:var(--space-4); }
 .logo { display:flex; align-items:center; gap:var(--space-3); }
-.logo-icon { width:34px; height:34px; color:var(--color-primary); }
+.logo-icon { width:28px; height:28px; color:var(--color-primary); }
+.logo-icon svg { width:28px; height:28px; max-width:28px; max-height:28px; }
 .logo h1 { font-size:1.35rem; font-weight:700; letter-spacing:-.02em; }
 .header-info .location {
   font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
