@@ -617,18 +617,22 @@ function escapeHtml(text) {
 // INICIALIZACIÓN
 // ========================================
 function init() {
+    // Asegurar catalogo inicial visible siempre
+    state.filteredProductos = [...PRODUCTOS];
     setupFilters();
     setupActions();
-    applyFilters(); // Render inicial
+    applyFilters(); // Render inicial (sobrescribe fallback estatico)
     updateTotalsUI();
     toggleActionButtons();
-    
-    // Focus en buscador al cargar
-    els.searchInput.focus();
-    
-    console.log('✅ CotizadorPro inicializado correctamente');
-    console.log(`📦 ${PRODUCTOS.length} productos cargados`);
-    console.log(`🏷️ ${Object.keys(CATEGORIAS).length - 1} categorías disponibles`);
+
+    // Focus en buscador al cargar (solo desktop)
+    if (window.matchMedia('(min-width: 768px)').matches && els.searchInput) {
+        els.searchInput.focus({ preventScroll: true });
+    }
+
+    console.log('CotizadorPro inicializado correctamente');
+    console.log(PRODUCTOS.length + ' productos cargados');
+    console.log((Object.keys(CATEGORIAS).length - 1) + ' categorias disponibles');
 }
 
 // Auto-iniciar cuando el DOM esté listo
