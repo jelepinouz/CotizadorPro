@@ -448,6 +448,18 @@ body {
   .mockup-proforma { padding: var(--space-4); }
 }
 
+/* ========================================
+   FORZAR SVG 18PX EN BOTONES PRINCIPALES
+   ======================================== */
+#btnDownloadPDF svg,
+#btnWhatsApp svg {
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  flex-shrink: 0 !important;
+}
+
 
 
 
